@@ -4,11 +4,11 @@
 Разработка MVP проекта разбита на небольшие тестируемые фазы (Phase 1-5).
 
 ## Phase 1: Project Scaffold
-*   [ ] Initialize Git repository.
-*   [ ] Set up Go module for `backend/`.
-*   [ ] Set up Bun + Vite + React structure for `frontend/`.
-*   [ ] Configure linters (Biome, golangci-lint).
-*   [ ] Create basic Hello World for both API and Frontend.
+*   [x] Initialize Git repository.
+*   [x] Set up Go module for `backend/`.
+*   [x] Set up Bun + Vite + React structure for `frontend/`.
+*   [x] Configure linters (Biome, golangci-lint).
+*   [x] Create basic Hello World for both API and Frontend.
 
 ## Phase 2: Core Backend Operations
 *   [ ] Integrate `yuin/goldmark` for parsing MD to HTML.
