@@ -1,0 +1,19 @@
+# Node
+node_modules/
+dist/
+build/
+.env
+
+# Go
+backend/backend
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# System
+.DS_Store
+Thumbs.db
