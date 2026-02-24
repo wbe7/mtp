@@ -28,9 +28,9 @@
     *   [x] Write strict unit tests for PDF generator and endpoints.
 
 ## Phase 3: Frontend Implementation
-*   [ ] Set up Tailwind CSS configuration.
-*   [ ] Build UI (Editor / File Uploader).
-*   [ ] Connect Frontend UI to `POST /api/convert` endpoint (Blob download).
+*   [x] Set up Tailwind CSS configuration.
+*   [x] Build UI (Editor / File Uploader).
+*   [x] Connect Frontend UI to `POST /api/convert` endpoint (Blob download).
 
 ## Phase 4: Polish & Styling
 *   [ ] Inject GitHub Flavored Markdown CSS into backend HTML templates so the PDF looks beautiful.

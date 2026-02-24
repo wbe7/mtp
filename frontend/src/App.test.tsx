@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react";
 import { expect, test } from "vitest";
 import App from "./App";
 
-test("renders hello world", () => {
+test("renders app title", () => {
 	render(<App />);
-	const linkElement = screen.getByText(/Hello World/i);
-	expect(linkElement).toBeInTheDocument();
+	const titleElement = screen.getByRole("heading", { name: /MarkdownPDF/i });
+	expect(titleElement).toBeInTheDocument();
 });
