@@ -17,20 +17,33 @@ type Generator interface {
 // ChromedpGenerator is an implementation of Generator using Headless Chrome.
 type ChromedpGenerator struct {
 	timeout time.Duration
+	sem     chan struct{}
 }
 
 // NewChromedpGenerator creates a new ChromedpGenerator.
-func NewChromedpGenerator(timeout time.Duration) *ChromedpGenerator {
+func NewChromedpGenerator(timeout time.Duration, maxWorkers int) *ChromedpGenerator {
 	if timeout == 0 {
 		timeout = 15 * time.Second
 	}
+	if maxWorkers <= 0 {
+		maxWorkers = 5
+	}
 	return &ChromedpGenerator{
 		timeout: timeout,
+		sem:     make(chan struct{}, maxWorkers),
 	}
 }
 
 // Generate converts HTML byte slice into a PDF byte slice.
 func (g *ChromedpGenerator) Generate(ctx context.Context, htmlContent []byte) ([]byte, error) {
+	// Wait for an available worker slot
+	select {
+	case g.sem <- struct{}{}:
+		defer func() { <-g.sem }()
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	}
+
 	// Setup a timeout context
 	ctx, cancel := context.WithTimeout(ctx, g.timeout)
 	defer cancel()

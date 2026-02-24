@@ -44,8 +44,8 @@ func TestGoldmarkParser_Parse(t *testing.T) {
 			expected: []string{"<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> Done</li>", "<li><input disabled=\"\" type=\"checkbox\"> Todo</li>"},
 		},
 		{
-			name:     "Raw HTML",
-			input:    "<div>Raw Html content</div>",
+			name:     "Raw HTML with Script",
+			input:    "<div>Raw Html content</div><script>alert('xss')</script>",
 			expected: []string{"<div>Raw Html content</div>"},
 		},
 	}

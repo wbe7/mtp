@@ -2,7 +2,9 @@ package markdown
 
 import (
 	"bytes"
+	"regexp"
 
+	"github.com/microcosm-cc/bluemonday"
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/extension"
 	"github.com/yuin/goldmark/parser"
@@ -48,5 +50,15 @@ func (g *GoldmarkParser) Parse(markdown []byte) ([]byte, error) {
 	if err := g.md.Convert(markdown, &buf); err != nil {
 		return nil, err
 	}
-	return buf.Bytes(), nil
+
+	// Sanitize the HTML output
+	p := bluemonday.UGCPolicy()
+	// Allow checkboxes for GFM task lists
+	p.AllowAttrs("type", "disabled", "checked", "class").OnElements("input")
+	// Allow class attribute for standard GFM output (e.g. syntax highlighting later)
+	p.AllowAttrs("class").Matching(regexp.MustCompile("^language-[a-zA-Z0-9]+$")).OnElements("code")
+
+	sanitized := p.SanitizeBytes(buf.Bytes())
+
+	return sanitized, nil
 }

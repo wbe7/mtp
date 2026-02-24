@@ -32,6 +32,9 @@ func NewHandler(p markdown.Parser, g pdf.Generator) *Handler {
 
 // ConvertHandler handles POST /api/convert
 func (h *Handler) ConvertHandler(c *gin.Context) {
+	// Add Request Body size limit (Max 5MB)
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 5<<20)
+
 	var mdContent []byte
 
 	// 1. Check if it's a multipart form (file upload)
@@ -86,8 +89,16 @@ func (h *Handler) ConvertHandler(c *gin.Context) {
 	c.Data(http.StatusOK, "application/pdf", pdfBytes)
 }
 
+// HealthCheck handles GET /api/health
+func (h *Handler) HealthCheck(c *gin.Context) {
+	c.JSON(http.StatusOK, gin.H{
+		"status": "ok",
+	})
+}
+
 // RegisterRoutes registers the handlers on the given gin engine
 func RegisterRoutes(r *gin.Engine, p markdown.Parser, g pdf.Generator) {
 	h := NewHandler(p, g)
+	r.GET("/api/health", h.HealthCheck)
 	r.POST("/api/convert", h.ConvertHandler)
 }

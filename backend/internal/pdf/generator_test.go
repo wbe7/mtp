@@ -34,7 +34,7 @@ func skipIfNoChrome(t *testing.T) {
 func TestChromedpGenerator_Generate_Success(t *testing.T) {
 	skipIfNoChrome(t)
 
-	generator := NewChromedpGenerator(10 * time.Second)
+	generator := NewChromedpGenerator(10*time.Second, 1)
 
 	htmlContent := []byte("<h1>Hello PDF</h1><p>Testing chromedp</p>")
 
@@ -52,7 +52,7 @@ func TestChromedpGenerator_Generate_Timeout(t *testing.T) {
 	skipIfNoChrome(t)
 
 	// Create a generator with an impossibly short timeout
-	generator := NewChromedpGenerator(1 * time.Microsecond)
+	generator := NewChromedpGenerator(1*time.Microsecond, 1)
 
 	htmlContent := []byte("<h1>Timeout Test</h1>")
 
@@ -66,7 +66,7 @@ func TestChromedpGenerator_Generate_Timeout(t *testing.T) {
 func TestChromedpGenerator_Generate_EmptyHTML(t *testing.T) {
 	skipIfNoChrome(t)
 
-	generator := NewChromedpGenerator(10 * time.Second)
+	generator := NewChromedpGenerator(10*time.Second, 1)
 
 	pdfBytes, err := generator.Generate(context.Background(), []byte{})
 
