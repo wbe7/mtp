@@ -6,22 +6,13 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/assert"
+	"go.uber.org/zap"
 )
 
-func setupRouter() *gin.Engine {
-	r := gin.Default()
-	r.GET("/api/health", func(c *gin.Context) {
-		c.JSON(http.StatusOK, gin.H{
-			"status": "ok",
-		})
-	})
-	return r
-}
-
 func TestHealthCheck(t *testing.T) {
-	router := setupRouter()
+	logger := zap.NewNop()
+	router := setupRouter(logger)
 
 	w := httptest.NewRecorder()
 	req, _ := http.NewRequest("GET", "/api/health", nil)

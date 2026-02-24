@@ -11,10 +11,10 @@
 *   [x] Create basic Hello World for both API and Frontend.
 
 ## Phase 2: Core Backend Operations
-*   [ ] Integrate `yuin/goldmark` for parsing MD to HTML.
-*   [ ] Integrate `chromedp` for Headless Print-to-PDF HTML to PDF generation.
-*   [ ] Create Gin endpoint `POST /api/convert`.
-*   [ ] Write strict unit tests for PDF generator.
+*   [x] Integrate `yuin/goldmark` for parsing MD to HTML.
+*   [x] Integrate `chromedp` for Headless Print-to-PDF HTML to PDF generation.
+*   [x] Create Gin endpoint `POST /api/convert`.
+*   [x] Write strict unit tests for PDF generator.
 
 ## Phase 3: Frontend Implementation
 *   [ ] Set up Tailwind CSS configuration.
