@@ -17,7 +17,7 @@
 
 ### 2. Containerization
 - [x] **Docker Backend**: Создан многоэтапный Dockerfile, который устанавливает Chromium и необходимые системные библиотеки для работы `chromedp`.
-- [x] **Docker Frontend**: Создан Dockerfile для сборки и раздачи статики через Nginx.
+- [x] **Docker Frontend**: Создан Dockerfile для сборки и раздачи статики через Nginx. Настроено проксирование запросов к API через кастомный `nginx.conf`.
 - [x] **Docker Compose**: Подготовлен файл для запуска всей инфраструктуры одной командой.
 
 ### 3. Verification & Quality
