@@ -33,8 +33,8 @@
 *   [x] Connect Frontend UI to `POST /api/convert` endpoint (Blob download).
 
 ## Phase 4: Polish & Styling
-*   [ ] Inject GitHub Flavored Markdown CSS into backend HTML templates so the PDF looks beautiful.
-*   [ ] Refine React UI (Colors, micro-animations, loading states).
+*   [x] Inject GitHub Flavored Markdown CSS into backend HTML templates so the PDF looks beautiful.
+*   [x] Refine React UI (Colors, micro-animations, loading states, glassmorphism).
 
 ## Phase 5: Delivery & Acceptance
 *   [ ] End-to-end tests and walkthrough.

@@ -39,24 +39,22 @@ export const FileUploader: React.FC = () => {
 
 	if (selectedFile) {
 		return (
-			<div className="flex items-center justify-between p-4 bg-slate-800/80 border border-slate-700 rounded-xl transition-all shadow-sm">
-				<div className="flex items-center gap-3">
-					<div className="p-2 bg-primary/20 rounded-lg">
+			<div className="flex items-center justify-between p-5 bg-white/5 border border-white/10 rounded-2xl transition-all shadow-xl group animate-in zoom-in-95 duration-300">
+				<div className="flex items-center gap-4">
+					<div className="p-3 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors">
 						<FileText className="w-6 h-6 text-primary" />
 					</div>
 					<div>
-						<p className="text-sm font-medium text-slate-200">
-							{selectedFile.name}
-						</p>
-						<p className="text-xs text-slate-400">
-							{(selectedFile.size / 1024).toFixed(1)} KB
+						<p className="text-sm font-bold text-white">{selectedFile.name}</p>
+						<p className="text-xs text-slate-400 font-medium">
+							{(selectedFile.size / 1024).toFixed(1)} KB • Ready to convert
 						</p>
 					</div>
 				</div>
 				<button
 					type="button"
 					onClick={() => setSelectedFile(null)}
-					className="p-2 text-slate-400 hover:text-red-400 hover:bg-slate-700/50 rounded-lg transition-colors"
+					className="p-2.5 text-slate-500 hover:text-red-400 hover:bg-red-500/10 rounded-xl transition-all transform hover:rotate-90"
 					title="Remove file"
 				>
 					<X className="w-5 h-5" />
@@ -80,8 +78,12 @@ export const FileUploader: React.FC = () => {
 					fileInputRef.current?.click();
 				}
 			}}
-			className={`relative w-full border-2 border-dashed rounded-xl p-8 flex flex-col items-center justify-center cursor-pointer transition-all duration-200 group
-        ${isDragging ? "border-primary bg-primary/5" : "border-slate-700 hover:border-slate-500 hover:bg-slate-800/50 bg-slate-800/20"}`}
+			className={`relative w-full border-2 border-dashed rounded-[2rem] p-12 flex flex-col items-center justify-center cursor-pointer transition-all duration-500 group
+        ${
+					isDragging
+						? "border-primary bg-primary/10 scale-[0.98] shadow-2xl shadow-primary/20"
+						: "border-white/10 hover:border-white/20 hover:bg-white/5 bg-transparent"
+				}`}
 		>
 			<input
 				type="file"
@@ -92,21 +94,23 @@ export const FileUploader: React.FC = () => {
 			/>
 
 			<div
-				className={`p-4 rounded-full mb-3 transition-colors duration-200
-        ${isDragging ? "bg-primary/20 text-primary" : "bg-slate-800 text-slate-400 group-hover:bg-slate-700 group-hover:text-slate-300"}`}
+				className={`p-5 rounded-3xl mb-4 transition-all duration-500 transform group-hover:-translate-y-1
+        ${
+					isDragging
+						? "bg-primary text-white scale-110 rotate-12"
+						: "bg-slate-800 text-slate-400 group-hover:bg-primary/20 group-hover:text-primary"
+				}`}
 			>
-				<UploadCloud className="w-8 h-8" />
+				<UploadCloud className="w-10 h-10" />
 			</div>
 
-			<h3 className="text-lg font-medium text-slate-200 mb-1">
-				Upload a Markdown File
-			</h3>
-			<p className="text-sm text-slate-400 text-center">
+			<h3 className="text-xl font-bold text-white mb-2">Drop your Markdown</h3>
+			<p className="text-sm text-slate-500 text-center max-w-xs font-medium">
 				Drag and drop your{" "}
-				<code className="text-primary font-mono bg-primary/10 px-1 py-0.5 rounded">
+				<code className="text-primary font-bold bg-primary/10 px-1.5 py-0.5 rounded font-mono">
 					.md
 				</code>{" "}
-				file here, or click to browse
+				file here, or click to browse files
 			</p>
 		</div>
 	);
