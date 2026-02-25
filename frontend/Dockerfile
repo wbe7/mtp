@@ -3,12 +3,12 @@ FROM oven/bun:latest AS builder
 
 WORKDIR /app
 
-COPY package.json bun.lockb* ./
+COPY package.json bun.lock* bun.lockb* ./
 RUN bun install
 
 COPY . .
 
-RUN bun run build
+RUN bunx vite build
 
 # Stage 2: Serve
 FROM nginx:alpine
