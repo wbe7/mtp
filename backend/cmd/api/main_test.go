@@ -8,11 +8,14 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"go.uber.org/zap"
+
+	"backend/internal/config"
 )
 
 func TestHealthCheck(t *testing.T) {
 	logger := zap.NewNop()
-	router := setupRouter(logger)
+	cfg := &config.Config{} // Empty config is fine for health check
+	router := setupRouter(cfg, logger)
 
 	w := httptest.NewRecorder()
 	req, _ := http.NewRequest("GET", "/api/health", nil)

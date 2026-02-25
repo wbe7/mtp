@@ -1,69 +1,64 @@
 # Architecture: Markdown to PDF
 
 ## Overview & Goals
-Создание минималистичного веб-приложения для конвертации Markdown в PDF, являющегося упрощенной версией markdowntopdf.com (без авторизации и биллинга). Основная цель — быстрая и надежная конвертация с сохранением стилей (GitHub Flavored Markdown).
+Создание минималистичного веб-приложения для конвертации Markdown в PDF, являющегося упрощенной версией markdowntopdf.com. Проект ориентирован на надежность, безопасность и высокую точность отображения (GFM).
 
 ## System Design
 ```mermaid
 graph TD
     Client[Web Browser\nReact/Tailwind] -->|Markdown/File| API[Go/Gin Backend]
     API -->|Parse MD to HTML| Renderer[goldmark]
+    API -->|Sanitize HTML| Sanitizer[bluemonday]
     API -->|Convert HTML to PDF| PDFGen[Headless Chrome / chromedp]
+    PDFGen -->|Apply GFM Styles| AssetInjection[github-markdown.css]
+    AssetInjection --> PDFGen
     PDFGen -->|PDF Blob| API
     API -->|Download Response| Client
 ```
 
 ## Tech Stack
-Согласно глобальным правилам пользователя:
-- **Frontend (Web Simple)**: 
+- **Frontend**: 
   - TypeScript (Strict)
-  - JavaScript Runtime / Env: Bun
-  - Build Tool: Vite 7.3+
-  - UI: React 19, Tailwind CSS, Zustand
+  - JavaScript Runtime: Bun
+  - Build Tool: Vite 7.4+
+  - UI: React 19, Tailwind CSS v4, Zustand
   - Linter: Biome
-- **Backend (API)**:
-  - Language: Go
-  - Framework: Gin, Zap (logger)
-  - Configuration: `cleanenv`
-  - Linter: golangci-lint
-  - PDF Generation: `chromedp` (в пуле воркеров для ограничения ресурсов)
+- **Backend**:
+  - Language: Go 1.24
+  - Framework: Gin, Zap (logger), cleanenv (config)
+  - Middleware: CORS (gin-contrib), Custom Zap Logger & Recovery
+  - PDF Generation: `chromedp` (Chromium)
   - MD Parsing: `yuin/goldmark`
   - HTML Sanitization: `microcosm-cc/bluemonday`
 
-## System Operations & Security (Production Readiness)
-- **Graceful Shutdown**: Бэкенд должен корректно завершать работу, очищая контексты Хрома и предотвращая появление процессов-зомби.
-- **Resource Limits**: 
-  - Semaphore/Worker Pool для контроля concurrency рендеринга PDF.
-  - Жёсткие таймауты (`context.WithTimeout`) на все операции с `chromedp`.
-  - Ограничение размера Request Body (например, 5MB).
+## System Operations & Security
+- **Configuration**: Управление через переменные окружения и `.env` файлы (библиотека `cleanenv`).
+- **Resource Management**: 
+  - Буферный канал (Semaphore) ограничивает количество одновременных процессов Chromium.
+  - Таймауты на уровне контекстов Go для всех тяжелых операций.
 - **Security**:
-  - Строгая HTML санитизация входящего Markdown после конвертации.
-  - Безопасные флаги для запуска `chromedp` (отключение локального доступа, изоляция процесса).
-  - CORS Middleware для взаимодействия с фронтендом.
-- **Observability & Deployment**: 
-  - Наличие `/api/health` для Health-чеков.
-  - Поставка в виде Docker контейнера.
+  - Многослойная очистка HTML перед рендерингом.
+  - Ограничение размера тела запроса (5MB).
+  - Безопасные флаги запуска Chromium (headless, disable-gpu, no-sandbox).
+- **Graceful Shutdown**: Обработка сигналов SIGINT/SIGTERM для корректного завершения HTTP-сервера и очистки процессов.
 
 ## Project Layout
 ```text
 /
-├── .gemini/               # ИИ документация и правила
-│   ├── docs/
-│   └── walkthroughs/
+├── .gemini/               # Документация и правила
 ├── backend/               # Go Backend API
-│   ├── cmd/               # Entrypoints
-│   ├── internal/          # Business logic
-│   └── pkg/               # Helpers
+│   ├── cmd/api/           # Entrypoint
+│   ├── internal/
+│   │   ├── api/           # Handlers & Middlewares
+│   │   ├── config/        # Environment config
+│   │   ├── markdown/      # MD Parser logic
+│   │   └── pdf/           # Chrome generator & styles
+│   └── tests/e2e/         # API integration tests
 └── frontend/              # Bun + Vite React App
-    ├── src/
-    │   ├── components/
-    │   ├── store/
-    │   └── utils/
-    ├── index.html
-    └── package.json
 ```
 
-## Data Models
-Состояние не сохраняется в БД (transient).
-- **Request**: Передача структуры с Markdown текстом или загрузка `.md` файла.
-- **Response**: Бинарный поток `application/pdf`.
+## Deployment
+Приложение контейнеризовано с использованием Docker.
+- `Dockerfile.backend`: Multi-stage build с установкой Chromium.
+- `Dockerfile.frontend`: Сборка Bun и раздача статики через Nginx.
+- `docker-compose.yml`: Оркестрация обоих сервисов.
