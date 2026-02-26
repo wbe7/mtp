@@ -37,8 +37,15 @@ cp backend/.env.example backend/.env
 - **Backend lint**: `golangci-lint run ./...` (from `backend/`)
 - **Backend test**: `go test ./...` (from `backend/`)
 
+### Docker Compose
+
+`docker compose up --build` runs the full stack (backend on :8080, frontend/nginx on :80). The nginx config proxies `/api/` to the backend container.
+
 ### Gotchas
 
 - `golangci-lint` must be v1.x (e.g. v1.64.8). The `.golangci.yml` config lacks the `version` field required by v2.
 - `bun run build` fails on `tsc -b` due to a pre-existing type issue with Vitest 4 config in `vite.config.ts`. Use `npx vite build` directly if you only need the build output.
 - The backend uses headless Chrome via `chromedp`. If Chrome is missing, PDF generation will fail silently or error out.
+- Backend Dockerfile had `libxext1` (non-existent on Bullseye) — fixed to `libxext6`.
+- Frontend Dockerfile referenced `bun.lockb*` but the lockfile is `bun.lock` (text v2 format) — fixed to `bun.lock* bun.lockb*`.
+- Frontend Dockerfile ran `bun run build` which calls `tsc -b && vite build` — fails on tsc. Fixed to `bunx vite build`.
